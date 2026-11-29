@@ -368,7 +368,7 @@ ipt.addEventListener('input',()=>{
         isS.textContent="1";
         setTimeout(()=>{isS.textContent="0"},100)
     }else{
-        searchTitle.textContent ='Waiting Your Search'
+        searchTitle.textContent ='期待你的搜索'
     }
 })
 
@@ -380,7 +380,7 @@ function cmode(){
             document.body.style.color="black";
             ipt.style.caretColor="black";
             Sm.textContent="1";
-            mode.textContent="DARK"
+            mode.textContent="夜间"
             ipt.style.color="black";
             slt1.style.color="#333";
             break;
@@ -389,12 +389,12 @@ function cmode(){
             document.body.style.color="white";
             ipt.style.caretColor="white";
             Sm.textContent="0";
-            mode.textContent="SUN";
+            mode.textContent="白昼";
             ipt.style.color="white";
             slt1.style.color="#ccc";
             break;
         default:
-            alert("A Error,try again?")
+            alert("出现了一个错误，重新再试?")
     }
 }
 
