@@ -1,0 +1,172 @@
+<style>
+#wb{
+width:50vw;
+height:auto;
+min-height: 20vh;
+border: 1px solid #ccc;
+}
+#searcher{
+margin:5px;
+}
+#dialogs-mask{
+    position:fixed;
+    width:100vw;
+    height:100vh;
+    background: rgba(0,0,0,0.2);
+    z-index: 999;
+    display: none;
+}
+#dialogs-main{
+    position: relative;
+    top:15%;
+    left:15%;
+    border:1px #ccc solid;
+    width:auto;
+    height:auto;
+    min-width: 40vw;
+    min-height: 50vh;
+    max-width: 70vw;
+    max-height: 70vh;
+    background: white;
+    text-align: center;
+}
+
+</style>
+<div id="dialogs-mask" onclick="this.style.display='none'">
+    <div id="dialogs-main">
+        <h1 class="d-main" data-posi="title">提示</h1>
+        <h2 class="d-main" data-posi="cpm-title"></h2>
+        <p class="d-main" data-posi="txt">提示</p>
+    </div>
+    <p>点击任意处关闭</p>
+</div>
+<div id="search"><input id="searcher">     共找到<span id="searchwas">0</span>项。<select id="chars"><option>无字符</option></select>
+</div>
+<div id="wb" contenteditable="true">
+    Type something...
+</div>
+<label>
+<input type="checkbox" id="autosearch" checked onchange="this.checked?autoing=true:autoing=false">开启自动模式
+</label>
+<script>
+    let $=(el)=>{return document.getElementById(el)}
+let wb=$("wb");
+let searchwas=$("searchwas")
+let searcher=$("searcher");
+let chars=$("chars")
+let word=null
+let autoing = true
+let dialogsMask = $("dialogs-mask")
+let dialogsMain = $("dialogs-main")
+let dMain = document.querySelectorAll(".d-main")
+let cdlb5 = null
+let cdlb6 = null
+let cdlb7 = null
+let cdlb8 = null
+let cdlb9 = null
+let cdlb10 = null
+let cdlb11 = null
+let cdlb12 = null
+let cdlb13 = null
+let cdlb14 = null
+let cdlb15 = null
+let cdlb16 = null
+let cdlb17 = null
+let cdlb18 = null
+let cdlb19 = null
+let cdlb20 = null
+let cdlb21 = null
+let cdlb22 = null
+let cdlb23 = null
+let cdlb24 = null
+let cdlb25 = null
+let cdlb26 = null
+let cdlb27 = null
+let cdlb28 = null
+let cdlb29 = null
+let cdlb30 = null
+let cdlb31 = null
+let cdlb32 = null
+let cdlb33 = null
+let cdlb34 = null
+let cdlb35 = null
+let cdlb36 = null
+let cdlb37 = null
+let cdlb38 = null
+let cdlb39 = null
+let cdlb40 = null
+
+let t="Type something..."
+wb.addEventListener("input",()=>{
+    t=wb.textContent;
+    if(autoing){
+    mainS()
+    }
+})
+searcher.addEventListener("input",mainS)
+
+function mainS(){
+    let skw=searcher.value
+let html=""
+let findedcount=0;
+let charcount={}
+let wd=null
+for(let i=0;i<t.length;i++){
+wd=t[i]
+
+if(skw.includes(wd)){
+html+=`<span style="color:red">${wd}</span>`
+findedcount+=1;
+    if(!charcount[wd]){
+        charcount[wd]=0;
+    }charcount[wd]+=1;
+}else{
+    html+=`<span>${wd}</span>`
+}
+}
+
+wb.innerHTML=html
+searchwas.textContent=findedcount
+chars.innerHTML=options("无匹配项")
+if(Object.keys(charcount).length == !{}){
+    chars.innerHTML=`<option>无匹配项</option>`
+}else{
+    chars.innerHTML=options("下拉查看具体数量")
+    for(let i of Object.keys(charcount)){
+    chars.innerHTML+=options(`${i}查找到了${charcount[i]}个`);
+    }
+}
+}
+function options(kw){
+    return `<option>${kw}</option>`
+}
+function dialogs(title="提示",cpmTitle="",txts="提示",using=true){
+    if(using){
+    let l=["title","cpm-title","txt"]
+    let m=[title,cpmTitle,txts]
+    let li=0,mi=0;
+    dialogsMask.style.display="block";
+dMain.forEach(k=>{
+    if(k.dataset.posi == l[li]){
+        k.textContent = m[li]
+    li++
+    mi++
+    }
+})
+}
+}function dialogs(title="提示",cpmTitle="",txts="提示",using=true){
+    if(using){
+    let l=["title","cpm-title","txt"]
+    let m=[title,cpmTitle,txts]
+    let li=0,mi=0;
+    dialogsMask.style.display="block";
+dMain.forEach(k=>{
+    if(k.dataset.posi == l[li]){
+        k.textContent = m[li]
+    li++
+    mi++
+    }
+})
+}
+}
+</script>
