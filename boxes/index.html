@@ -1,0 +1,133 @@
+<style>
+body{
+        margin:0;
+}
+#main{
+display:flex;
+flex-shrink:none;
+overflow-x:auto;
+width:80%;
+border:1px solid #ccc;
+width:auto;
+max-width:85vw;
+height:80px;
+}
+.box{
+width:60px;height:60px;
+min-width:60px;
+border:1px dashed #666;
+margin:6px;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+display:flex;
+flex:0;
+transition:transform 0.16s cubic-bezier(0.25,0.11,0.9,0.68),border-radius 0.16s cubic-bezier(0.25,0.11,0.9,0.68),border 0.16s cubic-bezier(0.25,0.11,0.9,0.68)
+}
+.card{
+display:none;
+}
+#Twindow{
+position:fixed;
+z-index:667;
+width:100vw;
+height:100vh;
+background:rgba(128,0,0,0.5);
+display:none;
+}
+#TwindowBox{
+position:fixed;
+z-index:666;
+top:25%;
+left:25%;
+width:50vw;
+height:35vh;
+border:1px solid #ccc;
+border-radius:25px;
+background:white;
+}
+</style>
+<div id="Twindow">
+<div id="TwindowBox">
+        <button onclick="$('Twindow').style.display='none'">✗</button><h1>提示</h1>
+        <div id="windowText"></div></div></div>
+<div id="main">
+<!--<div class="box" data-id="1">1</div>
+<div class="box" data-id="2">2</div>
+<div class="box" data-id="3">3</div>
+<div class="box" data-id="4">4</div>-->
+</div>
+<button onclick="add(1)">+1</button>
+<button onclick="add(-1)">-1</button>
+<div id="show">
+<!--<div id="card-1" class="card">内容1</div><div id="card-2" class="card">内容2</div><div id="card-3" class="card">内容3</div><div id="card-4" class="card">内容4</div>-->
+</div>
+<script>
+let $=(e)=>document.getElementById(e);
+let clicked=[0];
+//渲染
+let main=$('main');
+let show=$('show');
+let buttonsList=1;
+let m;
+let p=1;
+function Alert(t){
+        $('windowText').innerHTML=t;
+        $('Twindow').style.display='block';
+}
+function add(n){
+        m=buttonsList+=n;
+        if(n<0&&m<2){Alert("不能再减了！")
+        m=buttonsList-=n;
+        return 0;}
+        Alert("设置中…")
+        main.innerHTML=null;
+        show.innerHTML=null;
+        clicked=[0];
+for(let i=1;i<m;i++){
+        main.innerHTML+=`
+<div class="box" data-id="${i}">${i}</div>`
+show.innerHTML+=`
+<div id="card-${i}" class="card">内容${i}</div>
+`
+clicked.push(0);
+}
+p=clicked.length
+logic()
+}
+
+//start
+add(4)
+//逻辑
+function logic(){
+let box=document.querySelectorAll('.box')
+let card=document.querySelectorAll('.card')
+
+let canAdd=null
+box.forEach((e)=>{
+        let cc=e.dataset.cc;
+        cc=0; 
+        e.onclick=function (el){
+let id=el.target.dataset.id;
+box.forEach(k=>{k.style.borderRadius='10px';k.style.border='1px dashed #666';k.style.transform='scale(0.9)';card.forEach(c=>c.style.display='none')
+});
+el.target.style.borderRadius='50px';el.target.style.border='2px solid #ccc';el.target.style.transform='scale(1.1)';cc+=1;console.log(cc + "→cc");console.log(`点击项：${id}`);canAdd=true
+for(let i=1;i<p;i++){
+        if(i!=id){
+        clicked[i]=0;
+        }
+                if(canAdd)clicked[id]+=1;
+                canAdd=false
+        console.log(clicked + "→clicked")
+}
+if(el.target.style.transform=='scale(1.1)' && clicked[id] % 2==0){
+        card.forEach(f=>{
+            f.style.display='none';
+            $("card-" + id).style.display='block'
+        })
+        console.log(`${id}成功弹出`)
+    }else{null}
+}
+})
+}
+</script>
