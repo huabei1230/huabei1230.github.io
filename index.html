@@ -1,0 +1,444 @@
+ <style>
+body{
+    text-align:center;
+    background:black;
+    color:white;
+    margin:0;
+    box-sizing:border-box;
+    transition:background 0.5s ease, color 0.5s ease;
+    user-select: none;
+    -webkit-user-select: none;
+    }
+*{
+    font-family:Menlo;
+    box-sizing: border-box;
+}
+.title{}
+#mode{
+    background:skyblue;
+    font-size:5vw;
+    border:solid 1px #ccc;
+}
+#ipt{
+    width:80vw;
+    height:5vh;
+    caret-color:white;
+    background:transparent;
+    color:white;
+    border:solid 1px #ccc;
+    transition: color 0.5s ease, caret-color 0.5s ease;
+}
+#searching{
+    width:95vw;
+    height:auto;
+    max-height:50vh;
+    overflow-y:auto;
+    border:1px dashed #ccc;
+    display:none;
+    margin: 10px auto;
+    visibility:hidden;
+    opacity:0;
+}
+#historyBoard{
+    width:95vw;
+    max-height:50vh;
+    overflow-y:auto;
+    border:1px dashed #ccc;
+    display:none;
+    margin:10px auto;
+    padding:10px;
+    visibility:hidden;
+    opacity:0;
+}
+.history-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:8px 6px;
+    border-bottom:1px solid #444;
+    font-size:max(14px,3vw);
+    cursor:pointer;
+}
+.history-del{
+    background:transparent;
+    color:#ff7777;
+    border:none;
+    font-size:1.2em;
+    cursor:pointer;
+    padding:0 8px;
+}
+#Sm{
+    color:transparent;
+}
+#slt1{
+    background:transparent;
+    color:#ccc;
+    border:none;
+    font-size:5vw;
+    transition: color 0.5s ease;
+}
+
+#moreselect{
+    border:1px solid #ccc;
+    width:95vw;
+    display:flex;
+    flex-shrink:0;
+    height:auto;
+    padding:10px;
+    display:none;
+}
+@keyframes close{
+0%{
+    transform:scale(1);
+    visibility:visible;
+    opacity:1;
+}
+100%{
+    transform:scale(0.75,0.5);
+    visibility:hidden;
+    opacity:0;
+}
+}
+@keyframes open{
+0%{
+    transform:scale(0.75,0.5);
+    visibility:visible;
+    opacity:0;
+}
+100%{
+    transform:scale(1);
+    visibility:visible;
+    opacity:1;
+}
+}
+.show-animate{
+    animation: open 1s linear forwards;
+    transform-origin:50% 0%;
+}
+.hide-animate{
+    animation: close 1s linear forwards;
+    transform-origin:50% 0%
+}
+#help{
+    z-index:999;
+    background:rgba(0,0,0,0.5);
+    width:100%;
+    height:100%;
+    position:fixed;
+    top:0;
+    left:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    display:none;
+}
+.help-box{
+    width:min(300px,50vw);
+    height:min(240px,40vh);
+    background:white;
+    border-radius:10px;
+    border:dashed 1px #ccc;
+    padding:5px;
+}
+#ms{
+    height:auto;
+    width:auto;
+    border:1px solid #ccc;
+}
+#searcher{
+    display:none;
+}
+</style>
+<h1 class="title">Huabei1230</h1>
+<h3>huabei1230@outlook.com</h3>
+<button id="mode" onclick="cmode()">SUN</button><span id="Sm">0</span><button id="more-select" >More Select</button>
+<div id="moreselect">
+    
+    <span onclick="$('searcher').style.display=='none'?$('searcher').style.display='block':$('searcher').style.display='none'">open searcher</span>
+
+
+</div>
+<div id="ms">
+<div>
+    writing borad <button onclick="help.style.display='flex'" style="background:transparent;color:orange;border:none;font-size:15px">&gt;&gt;&gt;HERE&lt;&lt;&lt;</button>
+</div>
+<div id="help">
+    <div class="help-box">
+        <button onclick="help.style.display='none'">X</button>
+        <textarea style="width:80%;height:60%;overflow:auto auto;" placeholder="Writing something..." id="help-box-txta"></textarea>
+        
+        <button onclick="hbt.value='We will do it.';
+            this.disabled=true;
+setTimeout(()=>{help.style.display='none';this.disabled=false;hbt.value=''},2000);
+            ">Done</button>
+    </div>
+    </div>
+    </div>
+<h3 id="time">66:66:66 ERR</h3>
+<hr>
+<div id="searcher">
+Search By<select onchange="sltSearch()" id="slt1">
+    <option value="1">Default</option>
+    <option value="2">Bing</option>
+    <option value="3">SearchHistory</option>
+</select>&lt;&lt;&lt;
+<input id="ipt" placeholder="Search some..."><button id="btn" onclick="search()">search</button>
+
+<div id="searching">
+    <h2>SEARCHING</h2>
+    <br>
+    <span>Is Searching?</span>
+    <span id="isS">0</span>
+    <br>
+    <button onclick="closeAllPanel()">X</button>
+    <div style="width:auto;height:auto;max-width:100%;overflow-x:auto;border:dashed 1px #666">
+        <h1 id="searchTitle">???</h1>
+    </div>
+    <span>Search By</span><span id="searchBy">Default</span>
+    <br>
+    
+    <button onclick="prompt('type some');alert('done.')" style="background:none;color:gray;border:gray solid 1px;">more</button>
+</div>
+
+<div id="historyBoard">
+    <button onclick="closeAllPanel()">X</button>
+    <h3>📜 Search History</h3>
+    <div id="historyList"></div>
+    </div>
+
+</div>
+
+<script>
+let showM=0;
+let $= n=>document.getElementById(n.toString());
+const hbt = $('help-box-txta');
+const help = $('help');
+const isS = $('isS');
+const ipt = $("ipt");
+const btn = $("btn");
+const searching = $("searching");
+const searchTitle = $("searchTitle");
+const Sm = $("Sm");
+const mode = $("mode");
+const slt1 = $("slt1");
+const searchBy = $("searchBy");
+const time = $("time");
+const historyBoard = $('historyBoard');
+const historyList = $('historyList');
+const moreBtn = $('more-select');
+const morePanel = $('moreselect');
+
+// 不做本地存储，内存临时数组，刷新清空
+let searchHistory = [];
+
+function padZero(n){
+    return n.toString().padStart(2,'0')
+}
+
+// Shift+Enter / X按钮：关闭两个面板
+function closeAllPanel(){
+    //关闭searching
+    searching.classList.remove('show-animate');
+    searching.classList.add('hide-animate');
+    setTimeout(()=>{
+        searching.style.display='none';
+        searching.classList.remove('hide-animate');
+    },1000);
+    //关闭historyBoard
+    historyBoard.classList.remove('show-animate');
+    historyBoard.classList.add('hide-animate');
+    setTimeout(()=>{
+        historyBoard.style.display='none';
+        historyBoard.classList.remove('hide-animate');
+        ipt.value="";
+    },1000);
+}
+
+/**
+ * 渲染历史列表，支持过滤关键词
+ * filterWord: 过滤文本，不传展示全部
+ */
+function renderHistoryBoard(filterWord=""){
+    historyList.innerHTML = "";
+    let list = [...searchHistory];
+    if(filterWord.trim()!==""){
+        const kw = filterWord.toLowerCase();
+        list = list.filter(item=> item.toLowerCase().includes(kw))
+    }
+
+    if(list.length ===0){
+        if(searchHistory.length === 0){
+            historyList.innerHTML = `<div style="padding:12px;color:#aaa">Empty history</div>`;
+        }else{
+            historyList.innerHTML = `<div style="padding:12px;color:#aaa">No matched history</div>`;
+        }
+        return;
+    }
+
+    list.forEach((text)=>{
+        const realIdx = searchHistory.findIndex(s=>s===text);
+        const div = document.createElement('div');
+        div.className = "history-item";
+        div.innerHTML = `
+            <span>${text}</span>
+            <button class="history-del" data-real="${realIdx}">✗</button>
+        `
+        div.onclick = (e)=>{
+            if(!e.target.classList.contains('history-del')){
+                ipt.value = text;
+            }
+        }
+        historyList.appendChild(div);
+    })
+    document.querySelectorAll(".history-del").forEach(btn=>{
+        btn.onclick = function(e){
+            e.stopPropagation();
+            const delIndex = Number(this.dataset.real);
+            searchHistory.splice(delIndex,1);
+            renderHistoryBoard(ipt.value);
+        }
+    })
+}
+
+
+function search(){
+    if(slt1.value === "3"){
+        return;
+    }
+    ipt.blur();
+    searching.style.display="block";
+    searching.classList.remove('hide-animate');
+    searching.classList.add('show-animate');
+
+    const keyword = ipt.value.trim()
+    if(!keyword){
+        ipt.value="Type some here"
+        ipt.focus()
+        setTimeout(()=>{ipt.value=""},1000)
+        return
+    }
+    isS.textContent='1';
+    historyBoard.style.display="none";
+
+    searchTitle.textContent=keyword
+
+    const idx = searchHistory.indexOf(keyword)
+    if(idx>-1) searchHistory.splice(idx,1)
+    searchHistory.push(keyword);
+
+    setTimeout(()=>{isS.textContent='0'},200)
+}
+
+ipt.addEventListener('keydown',k=>{
+    if(k.key === 'Enter'){
+        k.preventDefault()
+        if(k.isShiftKey){
+            // Shift+Enter 两个面板一起关闭
+            closeAllPanel();
+        }else{
+            if(slt1.value === "3"){
+                const kw = ipt.value.trim().toLowerCase();
+                const hit = searchHistory.find(h=>h.toLowerCase().includes(kw));
+                if(hit) ipt.value=hit;
+            }else{
+                search()
+            }
+        }
+    }
+})
+
+ipt.addEventListener('input',()=>{
+    if(slt1.value === "3"){
+        renderHistoryBoard(ipt.value);
+        return;
+    }
+    if(searching.style.display === "block" && ipt.value.trim()){
+        searchTitle.textContent = ipt.value.trim()
+        isS.textContent="1";
+        setTimeout(()=>{isS.textContent="0"},100)
+    }else{
+        searchTitle.textContent ='Waiting Your Search'
+    }
+})
+
+function cmode(){
+    showM = Number(Sm.textContent);
+    switch(showM){
+        case 0:
+            document.body.style.background="white";
+            document.body.style.color="black";
+            ipt.style.caretColor="black";
+            Sm.textContent="1";
+            mode.textContent="DARK"
+            ipt.style.color="black";
+            slt1.style.color="#333";
+            break;
+        case 1:
+            document.body.style.background="black";
+            document.body.style.color="white";
+            ipt.style.caretColor="white";
+            Sm.textContent="0";
+            mode.textContent="SUN";
+            ipt.style.color="white";
+            slt1.style.color="#ccc";
+            break;
+        default:
+            alert("A Error,try again?")
+    }
+}
+
+function timeload(){
+    const d=new Date;
+    const sec=d.getSeconds();
+    const min=d.getMinutes();
+    const hou=d.getHours();
+    const y=d.getFullYear();
+    const m=d.getMonth()+1;
+    const day=d.getDate();
+    const w=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()]
+    time.textContent=`${y}/${padZero(m)}/${padZero(day)}:${w},${padZero(hou)}:${padZero(min)}:${padZero(sec)}`
+}
+timeload()
+setInterval(timeload,1000)
+
+moreBtn.onclick = function(){
+    if(morePanel.style.display==="flex"){
+        morePanel.style.display='none';
+    }else{
+        morePanel.style.display='flex';
+    }
+}
+
+function sltSearch(){
+    searching.style.display='none';
+    historyBoard.style.display='none';
+    const kw = ipt.value.trim()
+    switch(slt1.value){
+        case "1":
+
+            searching.style.display='block';
+            searching.classList.add('show-animate');
+            searchTitle.textContent='Waiting your search.'
+           searchBy.textContent=' Default';
+            break;
+        case "2":
+            searchBy.textContent=' Bing'
+            if(kw){
+                window.open(`https://cn.bing.com/search?q=${encodeURIComponent(kw)}`,"_blank")
+            }else{
+                window.open("https://cn.bing.com","_blank")
+            }
+            searching.style.display='block';
+            searching.classList.add('show-animate');
+            break;
+        case "3":
+            searchBy.textContent=' History'
+            historyBoard.style.display="block";
+historyBoard.classList.remove('hide-animate')
+            historyBoard.classList.add('show-animate');
+            renderHistoryBoard(ipt.value);
+            break;
+    }
+}
+
+</script>
