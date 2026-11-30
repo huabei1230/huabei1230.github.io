@@ -1,0 +1,69 @@
+<meta charset="UTF-8">
+<style>
+body{
+    background-color:beige;
+    display:         flex;
+    align-items:     center;
+    justify-content: center;
+}
+h1{color: darkgrey;
+font-size:min(12vw,12vh);      }
+button{
+    border:6px #b3ffd64f solid;
+    height:5vh;
+    width: 8vw;
+    transition: all 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor:wait;    
+    box-shadow: 0 16px 24px rgba(0,0,0,0.08);
+
+}
+button:hover{
+    border:   10px #238636 solid;
+    transform:scale(1.2);
+    background-color: #b3ffd7;
+    border-radius: 4px;
+}
+</style>
+<div style="display: block;">
+    <h1>404</h1>
+    <br>
+    <h2>你访问的网址<h2 id="tip">被风吹走了</h2>，检查是否输入错误？或者<h2 id="doing">去风的方向寻找网页</h2>。</h2>
+    <br>
+    <h2>也能够<button onclick="godefault()" title="点击回到首页">回到首页</button></h2>
+   </div>
+<script>
+function godefault(){
+    location.href='https://huabei1230.github.io';
+}
+let tip=document.getElementById('tip');
+let doing=document.getElementById('doing');
+const tipt = [
+  "被风吹走了",
+  "掉进云里了",
+  "沉入深海了",
+  "躲进星光里了",
+  "化作晨雾了",
+  "迷路在星河了",
+  "藏进山林了",
+  "奔赴潮汐了",
+  "飘进梦境了"
+];
+
+const doingt = [
+  "去风的方向寻找网页",
+  "往云的尽头找找它",
+  "向浪的方向等候它",
+  "顺着夜色追寻它",
+  "朝日出方向等候它",
+  "沿着微光寻找它",
+  "循着风声寻觅它",
+  "随海潮的轨迹等候它",
+  "往梦的出口寻找它"
+];
+let r= Math.floor(Math.random() * tipt.length);
+tip.textContent=tipt[r];
+doing.textContent=doingt[r];
+
+
+
+</script>
