@@ -1,0 +1,362 @@
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图</title>
+    <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap">
+    <style>
+        :root {
+            --bg: #0c0d10;
+            --surface: rgba(255, 255, 255, 0.045);
+            --surface-strong: rgba(255, 255, 255, 0.08);
+            --line: rgba(255, 255, 255, 0.1);
+            --text: #ececea;
+            --muted: #9a9a95;
+            --accent: #d4b07a;
+            --accent-soft: rgba(212, 176, 122, 0.14);
+            --radius: 18px;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            padding: clamp(20px, 5vw, 48px);
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            background-image:
+                radial-gradient(1200px 600px at 80% -10%, rgba(212, 176, 122, 0.10), transparent 60%),
+                radial-gradient(900px 500px at -10% 100%, rgba(120, 130, 160, 0.08), transparent 55%);
+            background-repeat: no-repeat;
+        }
+
+        .wrap {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: clamp(20px, 4vw, 32px);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin: 0 0 18px;
+        }
+        .eyebrow::before {
+            content: "";
+            width: 24px;
+            height: 1px;
+            background: var(--accent);
+        }
+
+        .field {
+            margin-bottom: 24px;
+        }
+        .field label,
+        .field .label {
+            display: block;
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 10px;
+            letter-spacing: 0.04em;
+        }
+
+        select, input {
+            width: 100%;
+            font-family: inherit;
+            font-size: 15px;
+            color: var(--text);
+            background: var(--surface-strong);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 13px 16px;
+            outline: none;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+        select:focus, input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+        }
+        select {
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239a9a95' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='m6 9 6 6 6-6'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            background-size: 16px;
+            padding-right: 44px;
+        }
+        select option { background: #16171b; color: var(--text); }
+        input::placeholder { color: var(--muted); }
+
+        /* 未选择时的禁用态 */
+        input:disabled, button:disabled {
+            opacity: 0.38;
+            cursor: not-allowed;
+        }
+        input:disabled:hover, button:disabled:hover {
+            border-color: var(--line);
+            background: var(--surface-strong);
+        }
+        .video-shell.is-disabled {
+            opacity: 0.4;
+            pointer-events: none;
+        }
+        a.promo-link.is-disabled {
+            opacity: 0.35;
+            pointer-events: none;
+            animation: none;
+        }
+
+        .video-shell {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #000;
+            border: 1px solid var(--line);
+            margin-bottom: 20px;
+            aspect-ratio: 16 / 9;
+        }
+        video {
+            width: 100%;
+            height: 100%;
+            display: block;
+            background: #000;
+        }
+
+        .row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .row input { flex: 1 1 200px; }
+
+        button {
+            font-family: inherit;
+            font-size: 14px;
+            color: var(--text);
+            background: var(--surface-strong);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 13px 20px;
+            cursor: pointer;
+            transition: background 0.25s ease, border-color 0.25s ease, transform 0.15s ease;
+        }
+        button:hover { border-color: var(--accent); background: var(--accent-soft); }
+        button:active { transform: scale(0.97); }
+
+        .link-row {
+            margin-top: 28px;
+            text-align: center;
+        }
+        a.promo-link {
+            display: inline-block;
+            font-family: 'Noto Serif SC', serif;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: var(--accent);
+            text-decoration: none;
+            animation: a 5s ease infinite alternate;
+        }
+        a.promo-link:hover { text-decoration: underline; text-underline-offset: 6px; }
+
+        @keyframes a {
+            from { font-size: 20px; opacity: 0.85; }
+            to   { font-size: 28px; opacity: 1; }
+        }
+
+        /* App 推广浮窗 */
+        #app-promo {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            min-height: 100px;
+            background: rgba(20, 21, 25, 0.92);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-top: 1px solid var(--line);
+            box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 18px;
+            font-family: 'Noto Sans SC', sans-serif;
+            z-index: 9999;
+            box-sizing: border-box;
+        }
+        #app-promo .app-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--accent), #8a6d3f);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+        #app-promo-content {
+            flex: 1;
+            margin-left: 14px;
+            padding-right: 8px;
+            min-width: 0;
+        }
+        #app-promo-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: var(--text);
+        }
+        #app-promo-desc {
+            font-size: 14px;
+            color: var(--muted);
+        }
+        #app-promo-close {
+            font-size: 24px;
+            color: var(--muted);
+            cursor: pointer;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            margin-left: 12px;
+            margin-right: 4px;
+            transition: background 0.2s;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        #app-promo-close:active {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 16px; }
+            #app-promo { min-height: 80px; padding: 10px 14px; }
+            #app-promo .app-icon { width: 48px; height: 48px; border-radius: 12px; font-size: 22px; }
+            #app-promo-title { font-size: 15px; }
+            #app-promo-desc { font-size: 13px; }
+            #app-promo-close { font-size: 22px; width: 40px; height: 40px; }
+        }
+
+        /* 原始逻辑中被定时脚本更新后移除的隐藏节点 */
+        #p { display: none; }
+    </style>
+</head>
+<body>
+    <div id="content" class="wrap">
+        <div class="card">
+            <p class="eyebrow">精选片源</p>
+
+            <div class="field">
+                <span class="label">选择姓名</span>
+                <select id="nameSelect" onchange="toggleEnabled(this)">
+                    <optgroup label="提示" disabled="">
+                        <option selected="">点击即可选择</option>
+                    </optgroup>
+                    <optgroup label="姓名">
+                        <option>梁政</option><option>梁政</option><option>梁政</option><option>梁政</option><option>梁政</option><option>梁政</option><option>梁政</option><option>梁政</option><option>梁政</option><option>梁政</option><option>梁政</option><option>梁政</option><option>梁政</option><option>梁政</option><option>梁政</option><option>梁政</option><option>梁政</option><option>梁政</option><option>梁政</option><option>梁政</option><option>梁政</option><option>梁政</option><option>梁政</option><option>梁政</option><option>梁政</option><option>梁政</option><option>梁政</option><option>梁政</option><option>梁政</option><option>梁政</option><option>梁政</option><option>梁政</option><option>梁政</option><option>梁政</option><option>梁政</option><option>梁政</option><option>梁政</option>
+                    </optgroup>
+                </select>
+            </div>
+
+            <div class="video-shell is-disabled" id="videoShell">
+                <video controls="" id="player" disabled=""><source id="v"></video>
+            </div>
+
+            <div class="row">
+                <input id="sourceInput" placeholder="输入想要的片源..." oninput="v.src=this.value" disabled="">
+                <button id="retryBtn" onclick="alert('加载完成')" disabled="">无法观看？</button>
+            </div>
+
+            <div class="link-row">
+                <a class="promo-link is-disabled" id="goodLink" href="javascript:void(0)">精品好片</a>
+            </div>
+        </div>
+    </div>
+
+    <p id="p"></p>
+
+    <!-- App 推广浮窗 -->
+    <div id="app-promo">
+        <div class="app-icon">▶</div>
+        <div id="app-promo-content">
+            <div id="app-promo-title">推荐安装官方 App</div>
+            <div id="app-promo-desc">更多精彩内容，尽在移动端体验</div>
+        </div>
+        <div id="app-promo-close">×</div>
+    </div>
+
+<script>
+  const nameSelect = document.getElementById('nameSelect');
+  const sourceInput = document.getElementById('sourceInput');
+  const retryBtn = document.getElementById('retryBtn');
+  const player = document.getElementById('player');
+  const videoShell = document.getElementById('videoShell');
+  const goodLink = document.getElementById('goodLink');
+
+  function toggleEnabled(sel) {
+    const chosen = sel.value !== '';
+    sourceInput.disabled = !chosen;
+    retryBtn.disabled = !chosen;
+    player.disabled = !chosen;
+    videoShell.classList.toggle('is-disabled', !chosen);
+    goodLink.classList.toggle('is-disabled', !chosen);
+    if (chosen) {
+      goodLink.setAttribute('href', 'https://www.bilibili.com');
+    } else {
+      goodLink.setAttribute('href', 'javascript:void(0)');
+    }
+  }
+
+  toggleEnabled(nameSelect);
+</script>
+
+<script>
+let p = document.getElementById('p');
+let a = setInterval(() => {
+  const el = document.getElementById('app-promo');
+  if(el) el.remove();
+  p.textContent = new Date();
+}, 50);
+setTimeout(() =>{ clearInterval(a); p.remove()}, 3000);
+</script>
+
+<script>
+  // 点击关闭按钮
+  document.getElementById('app-promo-close').addEventListener('click', function(e) {
+    e.stopPropagation();  // 阻止事件冒泡
+    document.getElementById('app-promo').style.display = 'none';
+  });
+
+  // 点击浮窗跳转 App Store
+  document.getElementById('app-promo').addEventListener('click', function(e) {
+    if (e.target.id !== 'app-promo-close') {
+      window.open('https://apps.apple.com/app/id6749603694', '_blank');
+    }
+  });
+</script>
+
+</body>
+</html>
+<!-- （注：内容由AI生成） -->
