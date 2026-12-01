@@ -152,6 +152,11 @@ body{
     height:auto;
     width:100vw;
     background: url("./f5320f9ab81c6a24890fd754f944aab9.jpg") center / cover no-repeat;
+    touch-action:none;
+    cursor:grab;
+}
+#header.grabbing{
+    cursor:grabbing;
 }
 .spg{
     color:goldenrod;
@@ -164,7 +169,8 @@ body{
 </style>
 <meta charset="UTF-8">
 <div id="header">
-<div id="cgs"><button onclick="changeImg()">换一张</button> 或 <input type="file" onchange="changeImg(this)" accept="image/*">上传  </div>
+<div id="cgs"><button onclick="changeImg()">换一张</button> 或 <input type="file" onchange="changeImg(this)" accept="image/*">上传  
+<br><input type="range" min="1" max="100" onchange="header.style.height=`${this.value}vh`;$('rv').textContent=this.value"> <span id="rv">auto</span></div>
 <br>
 <h1 class="title">Huabei1230</h1>
 <h3>huabei1230@outlook.com</h3></div>
@@ -251,21 +257,55 @@ const morePanel = $('moreselect');
 const dftImg = ["f5320f9ab81c6a24890fd754f944aab9.jpg","eb073a4a0d5ac5f9540633316677ab25.jpg","微信图片_20261201130057_58_8.jpg","微信图片_20261201130611_59_8.jpg"]
 const header = $("header")
 let imgadd = null;
+let curBg = "./f5320f9ab81c6a24890fd754f944aab9.jpg";
+let posX = 50, posY = 50;
+let dragging = false, startPX = 0, startPY = 0, startX = 50, startY = 50;
 
 // 不做本地存储，内存临时数组，刷新清空
 let searchHistory = [];
+
+function applyBg(url){
+    curBg = url;
+    header.style.background = `url("${url}") ${posX}% ${posY}% / cover no-repeat`;
+}
+
 function changeImg(img="default"){
+    posX = 50; posY = 50;
     if(img=="default"){
         let rdi=Math.floor(Math.random() * dftImg.length);
-       header.style.background=`url("./${dftImg[rdi]}") center / cover no-repeat`
+        applyBg(`./${dftImg[rdi]}`)
     }
     else{
         if(imgadd){URL.revokeObjectURL(imgadd)}
         imgadd = URL.createObjectURL(img.files[0])
         dftImg.push(imgadd)
-        header.style.background=`url("${imgadd}") center / cover no-repeat`
+        applyBg(imgadd)
     }
 }
+
+// 拖动平移背景图（鼠标 / 触屏通用）
+header.addEventListener('pointerdown', e=>{
+    if(e.target.closest('button,input,a,select,textarea')) return;
+    dragging = true;
+    startPX = e.clientX; startPY = e.clientY;
+    startX = posX; startY = posY;
+    header.classList.add('grabbing');
+    try{ header.setPointerCapture(e.pointerId); }catch(_){}
+});
+header.addEventListener('pointermove', e=>{
+    if(!dragging) return;
+    const dx = e.clientX - startPX;
+    const dy = e.clientY - startPY;
+    posX = Math.min(100, Math.max(0, startX + dx / header.offsetWidth * 100));
+    posY = Math.min(100, Math.max(0, startY + dy / header.offsetHeight * 100));
+    applyBg(curBg);
+});
+function endDrag(){
+    dragging = false;
+    header.classList.remove('grabbing');
+}
+header.addEventListener('pointerup', endDrag);
+header.addEventListener('pointercancel', endDrag);
 function padZero(n){
     return n.toString().padStart(2,'0')
 }
