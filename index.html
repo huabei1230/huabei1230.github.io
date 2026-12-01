@@ -165,6 +165,7 @@ body{
 <meta charset="UTF-8">
 <div id="header">
 <div id="cgs"><button onclick="changeImg()">换一张</button> 或 <input type="file" onchange="changeImg(this.value)">上传  </div>
+<br>
 <h1 class="title">Huabei1230</h1>
 <h3>huabei1230@outlook.com</h3></div>
 <button id="mode" onclick="cmode()">白昼</button><span id="Sm">0</span><button id="more-select" >更多设置</button>
@@ -258,7 +259,7 @@ function changeImg(img="default"){
        header.style.background=`url("./${dftImg[rdi]}") center / cover no-repeat`
     }
     else{
-        header.style.background=`url("./${img}") center / cover no-repeat`
+        header.style.background=`url("${img}") center / cover no-repeat`
     }
 }
 function padZero(n){
