@@ -156,9 +156,15 @@ body{
 .spg{
     color:goldenrod;
 }
+#cgs{
+    position:fixed;
+    top:10px;
+    right:10px;
+}
 </style>
 <meta charset="UTF-8">
 <div id="header">
+<div id="cgs"><button onclick="changeImg()">换一张</button> 或 <input type="file" onchange="changeImg(this.value)">上传  </div>
 <h1 class="title">Huabei1230</h1>
 <h3>huabei1230@outlook.com</h3></div>
 <button id="mode" onclick="cmode()">白昼</button><span id="Sm">0</span><button id="more-select" >更多设置</button>
@@ -241,10 +247,20 @@ const historyBoard = $('historyBoard');
 const historyList = $('historyList');
 const moreBtn = $('more-select');
 const morePanel = $('moreselect');
+const dftImg = ["f5320f9ab81c6a24890fd754f944aab9.jpg","eb073a4a0d5ac5f9540633316677ab25.jpg","微信图片_20261201130057_58_8.jpg","微信图片_20261201130611_59_8.jpg"]
+const header = $("header")
 
 // 不做本地存储，内存临时数组，刷新清空
 let searchHistory = [];
-
+function changeImg(img="default"){
+    if(img=="default"){
+        let rdi=Math.floor(Math.random() * dftImg.length);
+       header.style.background=`url("./${dftImg[rdi]}") center / cover no-repeat`
+    }
+    else{
+        header.style.background=`url("./${img}") center / cover no-repeat`
+    }
+}
 function padZero(n){
     return n.toString().padStart(2,'0')
 }
