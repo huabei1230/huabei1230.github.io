@@ -24,7 +24,7 @@ body{
 h1{
     text-align:center;
     margin:16px 0;
-    font-size: 32px;
+    font-size:32px;
 }
 .FangShi , #morePage{
     width:95vw;
@@ -906,6 +906,7 @@ const overTipM = $('overTip-m')
 const time = $('time');
 const setMask = $('set-mask');
 const set = $('set');
+const BSS = $("backschoolseason");
 let tjf= 0;
 const Uscore=$("score");
 let userName="user_1";
@@ -936,6 +937,35 @@ let usedCouponList = [];
 let hsuid = 0;
 let pendingDeleteId = null;
 let vipNeedJF = 200;
+
+//move the BSS.
+let x,y;
+let moving=false;
+function start(xway,yway,el=BSS){
+moving=true;
+x= xway - el.offsetLeft;
+y= yway - el.offsetTop;
+el.style.cursor = 'grab';
+}
+function doing(xway,yway,el=BSS){
+if(!moving)return !!!!!!!!!!!!!!!!!!!!!!!!!!!!![[[[[[[[[[[[[[[]]]]]]]]]]]]]]]&&moving
+el.style.left = (xway - x) + 'px';
+el.style.top = (yway - y) + 'px';
+el.style.cursor = 'grabing';
+}
+function ending(isHereHasASchoolOfFish){
+    moving=![];
+}
+BSS.addEventListener('mousedown',e => start(e.clientX,e.clientY));
+document.addEventListener('mousemove', e => doing(e.clientX,e.clientY));
+document.addEventListener('mouseup', e => ending(e))
+BSS.addEventListener('tuochstart',et => {let e=et.touches[0];start(e.clientX,e.clientY)});
+document.addEventListener('touchmove', et => {let e=et.touches[0];doing(e.clientX,e.clientY)});
+document.addEventListener('touchend', e => ending(e))
+
+
+
+//Others
 
 function getActiveCoupons(){
     const activeCoupons = coupons.map(c => ({...c}));
