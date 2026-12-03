@@ -959,7 +959,7 @@ function ending(isHereHasASchoolOfFish){
 BSS.addEventListener('mousedown',e => start(e.clientX,e.clientY));
 document.addEventListener('mousemove', e => doing(e.clientX,e.clientY));
 document.addEventListener('mouseup', e => ending(e))
-BSS.addEventListener('tuochstart',et => {let e=et.touches[0];start(e.clientX,e.clientY)});
+BSS.addEventListener('touchstart',et => {let e=et.touches[0];start(e.clientX,e.clientY)});
 document.addEventListener('touchmove', et => {let e=et.touches[0];doing(e.clientX,e.clientY)});
 document.addEventListener('touchend', e => ending(e))
 
